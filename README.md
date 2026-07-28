@@ -1,22 +1,50 @@
 # jraxion_lib
 
-FiveM compatibility library for Jraxion resources (fork of peuren_lib).
+Compatibility layer for JRaxion FiveM resources. Point a script at this library and it works on QBCore, ESX or Qbox, with whichever inventory and notification resources the server already runs.
 
-## Releases
+![Platform](https://img.shields.io/badge/platform-FiveM-orange)
+![Frameworks](https://img.shields.io/badge/frameworks-QBCore%20%7C%20ESX%20%7C%20Qbox-blue)
+![Language](https://img.shields.io/badge/language-Lua-000080)
+![Licence](https://img.shields.io/badge/licence-MIT-green)
 
-Every push to `main` publishes a [GitHub Release](https://github.com/jraxion/jraxion_lib/releases) with a zip that extracts to a folder named **`jraxion_lib`** — ready to drag into your `resources` directory (no `jraxion_lib-main` suffix).
+## Installation
 
-1. Open the latest release and download `jraxion_lib-vX.Y.Z.zip`.
-2. Extract and move the `jraxion_lib` folder into `resources/`.
-3. Add `ensure jraxion_lib` to `server.cfg`.
+Every push to `main` publishes a [GitHub Release](https://github.com/JRaxion-Development/jraxion_lib/releases) with a zip that extracts to a folder named **`jraxion_lib`** — ready to drag straight into `resources/`, with no `jraxion_lib-main` suffix to rename.
 
-Bump the `version` in `fxmanifest.lua` when you want the release name to reflect a new version number.
+1. Download `jraxion_lib-vX.Y.Z.zip` from the latest release.
+2. Extract it and move the `jraxion_lib` folder into `resources/`.
+3. Add `ensure jraxion_lib` to your `server.cfg`.
 
-## Documentation
-You can find more information and the installation guide [here](https://peuren-development.gitbook.io/peuren/peuren_lib/installation).
+Make sure it starts **before** any JRaxion resource that depends on it.
 
 ## Auto-detection
-Leaving a compatibility option in `shared/config.lua` set to `nil` now tells the library to automatically choose the matching adapter when one of the supported resources is already running on your server. The detected selection is cached in `Config.AutoDetected` for debugging when `Config.Debug` is enabled.
 
-## Our Resources
-Check out our resources [here](https://peuren.dev)
+Leave a compatibility option in `shared/config.lua` set to `nil` and the library picks the matching adapter automatically, based on which supported resources are already running on your server.
+
+The chosen adapter is cached in `Config.AutoDetected`, which is worth inspecting with `Config.Debug` enabled if a resource is binding to the wrong framework or inventory.
+
+Set an option explicitly to override auto-detection.
+
+## Configuration
+
+`shared/config.lua` holds the framework, inventory and notification settings, plus the supported-resource list used for detection.
+
+## Documentation
+
+See [`docs.md`](docs.md) in this repository for the API.
+
+## Versioning
+
+Bump `version` in `fxmanifest.lua` to control the release name generated on the next push to `main`.
+
+## Credits
+
+Forked from **peuren_lib** by Peuren Development. Their [original documentation](https://peuren-development.gitbook.io/peuren/peuren_lib/installation) still covers most of the shared API surface.
+
+## Our resources
+
+More JRaxion scripts at **[jraxion.tebex.io](https://jraxion.tebex.io/)**.
+
+## Licence
+
+MIT — see [`LICENSE`](LICENSE).
