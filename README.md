@@ -1,50 +1,21 @@
-# jraxion_lib
+# jraxion_lib has moved to bp_lib
 
-Compatibility layer for JRaxion FiveM resources. Point a script at this library and it works on QBCore, ESX or Qbox, with whichever inventory and notification resources the server already runs.
+This library is now **[bp_lib](https://github.com/xDope7137/bp_lib)**. This repository is archived and gets no more updates.
 
-![Platform](https://img.shields.io/badge/platform-FiveM-orange)
-![Frameworks](https://img.shields.io/badge/frameworks-QBCore%20%7C%20ESX%20%7C%20Qbox-blue)
-![Language](https://img.shields.io/badge/language-Lua-000080)
-![Licence](https://img.shields.io/badge/licence-MIT-green)
+**Download bp_lib:** [github.com/xDope7137/bp_lib/releases](https://github.com/xDope7137/bp_lib/releases)
 
-## Installation
+## Switching from jraxion_lib
 
-Every push to `main` publishes a [GitHub Release](https://github.com/JRaxion-Development/jraxion_lib/releases) with a zip that extracts to a folder named **`jraxion_lib`** — ready to drag straight into `resources/`, with no `jraxion_lib-main` suffix to rename.
+1. Download the latest bp_lib release. The zip unpacks to a folder called `bp_lib`.
+2. Delete your old `jraxion_lib` folder and put `bp_lib` in `resources/`. Keep the folder name, because every BP Development script calls `exports['bp_lib']`.
+3. In `server.cfg`, change `ensure jraxion_lib` to `ensure bp_lib`. Start it after your framework and ox_lib, and before the scripts that use it.
 
-1. Download `jraxion_lib-vX.Y.Z.zip` from the latest release.
-2. Extract it and move the `jraxion_lib` folder into `resources/`.
-3. Add `ensure jraxion_lib` to your `server.cfg`.
+If you bought a script on the Cfx Portal, bp_lib may also be in your Granted assets.
 
-Make sure it starts **before** any JRaxion resource that depends on it.
+## Links
 
-## Auto-detection
+- Docs: [docs.bhavikp.in/scripts/bp-lib](https://docs.bhavikp.in/scripts/bp-lib/)
+- Scripts: [tebex.bhavikp.in](https://tebex.bhavikp.in/)
+- Support: [docs.bhavikp.in/support](https://docs.bhavikp.in/support/)
 
-Leave a compatibility option in `shared/config.lua` set to `nil` and the library picks the matching adapter automatically, based on which supported resources are already running on your server.
-
-The chosen adapter is cached in `Config.AutoDetected`, which is worth inspecting with `Config.Debug` enabled if a resource is binding to the wrong framework or inventory.
-
-Set an option explicitly to override auto-detection.
-
-## Configuration
-
-`shared/config.lua` holds the framework, inventory and notification settings, plus the supported-resource list used for detection.
-
-## Documentation
-
-See [`docs.md`](docs.md) in this repository for the API.
-
-## Versioning
-
-Bump `version` in `fxmanifest.lua` to control the release name generated on the next push to `main`.
-
-## Credits
-
-Forked from **peuren_lib** by Peuren Development. Their [original documentation](https://peuren-development.gitbook.io/peuren/peuren_lib/installation) still covers most of the shared API surface.
-
-## Our resources
-
-More JRaxion scripts at **[jraxion.tebex.io](https://jraxion.tebex.io/)**.
-
-## Licence
-
-MIT — see [`LICENSE`](LICENSE).
+The old jraxion_lib code stays here for reference under the MIT licence. bp_lib is a fork of peuren_lib by Peuren Development.
